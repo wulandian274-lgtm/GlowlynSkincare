@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block">
 
   <!-- CSS (urutan: token -> dasar -> kerangka -> komponen -> bagian) -->
   <link rel="stylesheet" href="assets/css/tokens.css">
@@ -45,7 +45,7 @@
   <link rel="stylesheet" href="assets/css/offer-bar.css">
   <link rel="stylesheet" href="assets/css/checkout.css">
   <link rel="stylesheet" href="assets/css/theme-glow.css">
-  <link rel="stylesheet" href="assets/css/luxury.css">
+  <link rel="stylesheet" href="assets/css/luxury.css?v=3">
 </head>
 <body>
 
@@ -274,6 +274,7 @@
         </div>
 
         <div class="catalog">
+          <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="catalog-filters"><span class="icon" aria-hidden="true">tune</span> Filter produk</button>
           <aside class="filters" id="catalog-filters" aria-label="Filter produk">
             <h3 class="filters__title">Filter</h3>
             <div class="filters__group">
@@ -854,5 +855,15 @@
   <script src="assets/js/modules/router.js"></script>
 
   <script src="assets/js/main.js"></script>
+  <script>
+  (function () {
+    var b = document.getElementById('filter-toggle'), f = document.getElementById('catalog-filters');
+    if (!b || !f) return;
+    b.addEventListener('click', function () {
+      var open = f.classList.toggle('is-open');
+      b.setAttribute('aria-expanded', open);
+    });
+  })();
+</script>
 </body>
 </html>
