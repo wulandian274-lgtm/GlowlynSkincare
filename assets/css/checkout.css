@@ -1,0 +1,145 @@
+/* ==========================================================================
+   checkout.css — Halaman checkout 3 langkah, pilihan kurir, pembayaran, pelacakan
+   ========================================================================== */
+
+.checkout { padding-top: 2rem; }
+
+/* ---------- Langkah ---------- */
+.co-steps { display: flex; align-items: center; gap: 0.75rem; list-style: none; margin: 0 0 1.75rem; padding: 0; }
+.co-steps__item { display: flex; align-items: center; gap: 0.5rem; color: var(--color-on-surface-variant); font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
+.co-steps__num {
+  display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+  border: 1px solid var(--color-outline-variant); background: var(--color-surface-lowest); font-size: 0.8125rem;
+}
+.co-steps__item.is-active { color: var(--color-primary); }
+.co-steps__item.is-active .co-steps__num { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.co-steps__item.is-done .co-steps__num { background: var(--color-success); border-color: var(--color-success); color: #fff; }
+.co-steps__line { flex: 1; height: 1px; background: var(--color-outline-variant); }
+
+/* ---------- Tata letak ---------- */
+.co-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.co-main, .co-side { display: grid; gap: 1.25rem; }
+.co-side { position: sticky; top: calc(var(--header-height) + 1rem); }
+.co-card {
+  padding: 1.4rem; border-radius: var(--radius-md);
+  background: var(--color-surface-lowest); border: 1px solid var(--color-outline-variant);
+}
+.co-card__title { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1.1rem; font-size: 1rem; font-weight: 700; font-family: var(--font-body); }
+.co-card__icon {
+  display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.6rem;
+  background: var(--color-secondary-fixed); color: var(--color-primary); font-size: 1.1rem;
+}
+.co-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.co-row--postal { grid-template-columns: 1fr 1fr; }
+.field__label b { color: var(--color-error); }
+.co-hint { margin-top: 0.75rem; font-size: 0.8125rem; line-height: 1.5; color: var(--color-on-surface-variant); }
+
+/* ---------- Kurir ---------- */
+.co-courier-chosen {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 0.9rem; align-items: center;
+  padding: 0.8rem 1rem; margin-bottom: 0.75rem; border-radius: var(--radius-sm);
+  border: 1px solid var(--color-primary); background: var(--color-secondary-fixed);
+}
+.co-courier-chosen img { width: 4rem; height: auto; background: #fff; border-radius: 0.4rem; padding: 0.15rem 0.3rem; }
+.co-courier-chosen div { display: grid; font-size: 0.875rem; }
+.co-courier-chosen span { font-size: 0.75rem; color: var(--color-on-surface-variant); }
+.courier-list { display: grid; gap: 0.6rem; }
+.courier-opt {
+  display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 0.9rem; align-items: center; text-align: left;
+  padding: 0.8rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--color-outline-variant);
+  background: var(--color-surface-lowest); cursor: pointer; font: inherit; color: inherit;
+  transition: border-color 0.2s, background 0.2s;
+}
+.courier-opt:hover, .courier-opt.is-selected { border-color: var(--color-primary); background: var(--color-secondary-fixed); }
+.courier-opt__logo { width: 100%; height: auto; max-height: 2rem; object-fit: contain; }
+.courier-opt__info, .courier-opt__price { display: grid; gap: 0.1rem; font-size: 0.875rem; }
+.courier-opt__price { text-align: right; }
+.courier-opt small { font-size: 0.7188rem; color: var(--color-on-surface-variant); }
+
+/* ---------- Item pesanan ---------- */
+.co-item { display: grid; grid-template-columns: 3.5rem 1fr auto; gap: 0.9rem; align-items: center; padding: 0.6rem 0; }
+.co-item + .co-item { border-top: 1px solid var(--color-outline-variant); }
+.co-item__img { width: 3.5rem; height: 3.5rem; object-fit: cover; border-radius: var(--radius-sm); background: var(--color-surface-mid); }
+.co-item__name { margin: 0; font-weight: 600; font-size: 0.875rem; }
+.co-item__meta { margin: 0.15rem 0 0; font-size: 0.8125rem; color: var(--color-on-surface-variant); }
+.co-item__sub { font-size: 0.875rem; }
+
+/* ---------- Voucher ---------- */
+.co-voucher { display: flex; gap: 0.6rem; }
+.co-voucher .field__input { flex: 1; }
+.co-voucher__msg { margin: 0.6rem 0 0; font-size: 0.8125rem; color: var(--color-on-surface-variant); }
+.co-voucher__msg.is-success { color: var(--color-success); }
+.co-voucher__msg.is-error { color: var(--color-error); }
+
+/* ---------- Pembayaran ---------- */
+.co-pay-group { margin: 1rem 0 0.4rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-on-surface-variant); }
+.co-pay-group:first-child { margin-top: 0; }
+.pay-opt {
+  display: flex; align-items: center; gap: 0.8rem; width: 100%; margin-bottom: 0.5rem; text-align: left;
+  padding: 0.7rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--color-outline-variant);
+  background: var(--color-surface-lowest); cursor: pointer; font: inherit; color: inherit;
+}
+.pay-opt img { width: 4.5rem; height: auto; max-height: 1.6rem; object-fit: contain; }
+.pay-opt__radio { width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 2px solid var(--color-outline); flex: none; }
+.pay-opt.is-selected { border-color: var(--color-primary); background: var(--color-secondary-fixed); }
+.pay-opt.is-selected .pay-opt__radio { border-color: var(--color-primary); background: radial-gradient(var(--color-primary) 45%, transparent 50%); }
+.pay-detail { margin-top: 1.1rem; padding: 1.1rem; border-radius: var(--radius-sm); background: var(--color-surface-low); }
+.pay-detail__title { margin: 0 0 0.7rem; font-weight: 700; }
+.pay-detail__row { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 0.4rem 0; font-size: 0.875rem; }
+.co-copy {
+  margin-left: 0.4rem; padding: 0.15rem 0.6rem; border-radius: 999px; border: 1px solid var(--color-primary);
+  background: transparent; color: var(--color-primary); font: inherit; font-size: 0.75rem; font-weight: 600; cursor: pointer;
+}
+.co-copy:hover { background: var(--color-primary); color: #fff; }
+
+/* ---------- Selesai ---------- */
+.co-done { max-width: 34rem; margin: 0 auto; }
+.co-done__card { text-align: center; }
+.co-done__icon { font-size: 3.5rem; color: var(--color-success); }
+.co-done__title { margin: 0.25rem 0 0.5rem; font-family: var(--font-heading); font-size: 1.75rem; }
+.co-done__label { margin: 1.1rem 0 0.2rem; font-size: 0.8125rem; color: var(--color-on-surface-variant); }
+.co-done__number { margin: 0; font-size: 1.4rem; letter-spacing: 0.04em; }
+.co-done__actions { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin-top: 1.25rem; }
+
+.co-back {
+  justify-self: start; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.2rem;
+  border: 0; background: transparent; color: var(--color-primary); font: inherit; font-weight: 600; cursor: pointer;
+}
+.co-back:hover { text-decoration: underline; }
+.co-back-alt { margin-top: 0.6rem; }
+.co-fee-old { font-weight: 400; font-size: 0.8em; color: var(--color-on-surface-variant); margin-right: 0.3rem; }
+
+/* ---------- Tanda centang (animasi) ---------- */
+.co-check { display: block; margin: 0 auto 0.5rem; }
+.co-check__circle { stroke: var(--color-success); stroke-width: 3; stroke-dasharray: 151; stroke-dashoffset: 151; animation: co-draw 0.6s ease forwards; }
+.co-check__tick { stroke: var(--color-success); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: co-draw 0.4s ease 0.55s forwards; }
+@keyframes co-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .co-check__circle, .co-check__tick { animation: none; stroke-dashoffset: 0; } }
+.co-hint--top { margin: 0 0 0.9rem; }
+
+/* ---------- Pelacakan ---------- */
+.track-steps { list-style: none; margin: 0.8rem 0; padding: 0 0 0 0.3rem; display: grid; gap: 0.5rem; }
+.track-steps li { position: relative; padding-left: 1.4rem; font-size: 0.8125rem; color: var(--color-on-surface-variant); }
+.track-steps li::before {
+  content: ''; position: absolute; left: 0; top: 0.2rem; width: 0.7rem; height: 0.7rem; border-radius: 50%;
+  border: 2px solid var(--color-outline-variant); background: #fff;
+}
+.track-steps li.is-done::before { background: var(--color-success); border-color: var(--color-success); }
+.track-steps li.is-done { color: var(--color-on-surface); }
+.track-steps li.is-current { color: var(--color-primary); font-weight: 700; }
+.track-steps li.is-current::before { background: var(--color-primary); border-color: var(--color-primary); }
+.track-cancel { color: var(--color-error); font-weight: 600; }
+
+/* ---------- Responsif ---------- */
+@media (max-width: 900px) {
+  .co-grid { grid-template-columns: 1fr; }
+  .co-side { position: static; }
+  .co-steps__label { font-size: 0.8125rem; }
+}
+@media (max-width: 560px) {
+  .co-row { grid-template-columns: 1fr; }
+  .co-steps__label { display: none; }
+  .co-steps__item.is-active .co-steps__label { display: inline; }
+  .courier-opt { grid-template-columns: 3.5rem 1fr; }
+  .courier-opt__price { grid-column: 2; text-align: left; }
+}

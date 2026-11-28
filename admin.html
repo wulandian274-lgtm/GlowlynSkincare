@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Ulasan - GLOWLYN</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/theme-glow.css">
+</head>
+<body class="admin">
+
+  <!-- Login admin -->
+  <main class="admin-login" id="admin-login">
+    <form class="admin-login__card" id="admin-login-form" autocomplete="off">
+      <h1 class="admin-title">Admin Ulasan</h1>
+      <p class="modal__desc">Masuk untuk meninjau dan mempublikasikan ulasan pelanggan.</p>
+      <div class="field">
+        <label class="field__label" for="admin-password">Kata sandi admin</label>
+        <input class="field__input" id="admin-password" type="password" required>
+        <span class="field__error" id="admin-login-error" role="alert"></span>
+      </div>
+      <button class="btn btn--primary btn--block" type="submit">Masuk</button>
+      <a class="admin-back" href="index.html#ulasan-pelanggan">&larr; Kembali ke website</a>
+    </form>
+  </main>
+
+  <!-- Panel admin -->
+  <div class="admin-panel hidden" id="admin-panel">
+    <header class="admin-header">
+      <div>
+        <span class="section__eyebrow">GLOWLYN Beauty</span>
+        <h1 class="admin-title">Moderasi Ulasan</h1>
+      </div>
+      <div class="admin-header__actions">
+        <a class="btn btn--outline btn--sm" href="index.html#ulasan-pelanggan">Lihat website</a>
+        <button class="btn btn--outline btn--sm" type="button" id="admin-logout">Keluar</button>
+      </div>
+    </header>
+
+    <nav class="admin-nav" id="admin-nav" aria-label="Bagian admin">
+      <button class="admin-nav__btn is-active" type="button" data-section="reviews">Ulasan</button>
+      <button class="admin-nav__btn" type="button" data-section="orders">Pesanan <span class="admin-badge hidden" id="count-orders-new">0</span></button>
+    </nav>
+
+    <div id="admin-section-reviews">
+    <p class="admin-note">Semua ulasan masuk sebagai <strong>Pending</strong> dan hanya tampil di website setelah Anda menekan <strong>Setujui</strong>.</p>
+
+    <div class="admin-tabs" id="admin-tabs" role="tablist">
+      <button class="pill-btn is-active" type="button" role="tab" data-status="pending">Pending <span class="admin-badge" id="count-pending">0</span></button>
+      <button class="pill-btn" type="button" role="tab" data-status="approved">Approved <span class="admin-badge admin-badge--muted" id="count-approved">0</span></button>
+      <button class="pill-btn" type="button" role="tab" data-status="rejected">Rejected <span class="admin-badge admin-badge--muted" id="count-rejected">0</span></button>
+    </div>
+
+    <div class="admin-list" id="admin-list" aria-live="polite"></div>
+    </div>
+
+    <div id="admin-section-orders" class="hidden">
+      <p class="admin-note">Pesanan dari halaman checkout. Setelah pembayaran masuk, ubah status ke <strong>Pesanan diproses</strong>, lalu isi <strong>nomor resi</strong> saat dikirim. Pelanggan melihat perubahan ini di menu Lacak Pesanan.</p>
+      <div class="admin-tabs" id="orders-filter"></div>
+      <div class="admin-list" id="orders-list" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script src="assets/js/config/app-config.js"></script>
+  <script src="assets/js/data/products.js"></script>
+  <script src="assets/js/data/checkout.js"></script>
+  <script src="assets/js/utils/format.js"></script>
+  <script src="assets/js/utils/dom.js"></script>
+  <script src="assets/js/utils/storage.js"></script>
+  <script src="assets/js/modules/review-store.js"></script>
+  <script src="assets/js/modules/order-store.js"></script>
+  <script src="assets/js/admin/admin-reviews.js"></script>
+  <script src="assets/js/admin/admin-orders.js"></script>
+</body>
+</html>

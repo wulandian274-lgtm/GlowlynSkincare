@@ -1,0 +1,59 @@
+/* ==========================================================================
+   admin.css — Tampilan halaman admin moderasi ulasan
+   ========================================================================== */
+
+.admin { min-height: 100vh; background: var(--color-surface); }
+.admin-title { font-family: var(--font-heading); font-size: 1.75rem; line-height: 1.2; }
+
+.admin-login { display: grid; place-items: center; min-height: 100vh; padding: 1rem; }
+.admin-login__card {
+  width: 100%; max-width: 24rem; padding: 2rem;
+  border-radius: var(--radius-lg); background: var(--color-surface-lowest);
+  box-shadow: var(--shadow-lg);
+}
+.admin-login__card .admin-title { margin-bottom: 0.25rem; }
+.admin-back { display: block; margin-top: 1rem; text-align: center; font-size: 0.8125rem; color: var(--color-primary); }
+
+.admin-panel { max-width: 56rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+.admin-header { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: flex-end; margin-bottom: 1rem; }
+.admin-header__actions { display: flex; gap: 0.5rem; }
+.admin-note { font-size: 0.8125rem; color: var(--color-on-surface-variant); margin-bottom: 1.25rem; }
+
+.admin-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+.admin-tabs .pill-btn.is-active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+.admin-badge {
+  min-width: 1.25rem; padding: 0 0.4rem; border-radius: var(--radius-full);
+  background: var(--color-error); color: #fff; font-size: 0.6875rem; line-height: 1.25rem; text-align: center;
+}
+.admin-badge--muted { background: var(--color-surface-high); color: var(--color-on-surface-variant); }
+.admin-tabs .is-active .admin-badge--muted { background: rgba(255, 255, 255, 0.25); color: #fff; }
+.admin-tabs .is-active .admin-badge { background: #fff; color: var(--color-primary); }
+
+.admin-list { display: grid; gap: 1rem; }
+.admin-empty { text-align: center; padding: 2.5rem 1rem; color: var(--color-on-surface-variant); }
+
+.admin-card {
+  padding: 1.25rem; border-radius: var(--radius-md);
+  background: var(--color-surface-lowest); border: 1px solid var(--color-outline-variant);
+}
+.admin-card__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; align-items: center; }
+.admin-card__name { font-weight: 700; }
+.admin-card__stars { color: var(--color-star); display: flex; }
+.admin-card__stars .icon { font-size: 1.1rem; }
+.admin-card__meta { font-size: 0.75rem; color: var(--color-on-surface-variant); margin: 0.25rem 0 0.6rem; }
+.admin-card__product { color: var(--color-secondary); font-weight: 600; }
+.admin-card__text { font-size: 0.875rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+.admin-card__reason { margin-top: 0.6rem; font-size: 0.8125rem; color: var(--color-error); }
+.admin-card__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 1rem; }
+.admin-card__actions .field__select { width: auto; padding-block: 0.4rem; font-size: 0.75rem; }
+.btn--approve { background: var(--color-success); color: #fff; }
+.btn--approve:hover { filter: brightness(1.1); }
+.btn--danger { border: 1px solid var(--color-error); color: var(--color-error); background: var(--color-surface-lowest); }
+.btn--danger:hover { background: var(--color-error); color: #fff; }
+
+.admin-nav { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--color-outline-variant); }
+.admin-nav__btn {
+  padding: 0.6rem 1rem; border: 0; border-bottom: 3px solid transparent; background: transparent;
+  font: inherit; font-weight: 700; color: var(--color-on-surface-variant); cursor: pointer;
+}
+.admin-nav__btn.is-active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
