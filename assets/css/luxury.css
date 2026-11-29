@@ -382,11 +382,20 @@ a, button { -webkit-tap-highlight-color: transparent; }
   /* Hero: teks tetap terbaca & tidak terpotong */
   .hero { padding-block: 0.9rem; }
   .hero__carousel { border-radius: 1.3rem; }
-  .hero__viewport { height: clamp(15rem, 62vw, 19rem); }
-  .hero__overlay { max-width: none; padding: 1.25rem; background: linear-gradient(0deg, rgba(28, 27, 26, 0.82) 0%, rgba(28, 27, 26, 0.45) 55%, transparent 100%); justify-content: flex-end; }
-  .hero__title { font-size: 1.25rem; line-height: 1.25; }
-  .hero__text { font-size: 0.8125rem; margin-bottom: 1rem; }
-  .hero__nav { width: 2.1rem; height: 2.1rem; }
+  /* Semua slide ditumpuk di satu sel grid: tinggi banner otomatis mengikuti slide terpanjang, teks tidak pernah terpotong */
+  .hero__viewport { height: auto; display: grid; }
+  .hero__slide { position: relative; inset: auto; grid-area: 1 / 1; }
+  .hero__slide img { position: absolute; inset: 0; }
+  .hero__overlay { position: relative; inset: auto; min-height: 16rem; max-width: none; padding: 1rem 1rem 3.2rem; background: linear-gradient(0deg, rgba(28, 27, 26, 0.82) 0%, rgba(28, 27, 26, 0.45) 60%, transparent 100%); justify-content: flex-end; }
+  .hero__tag { margin-bottom: 0.45rem; padding: 0.2rem 0.6rem; font-size: 0.6rem; }
+  .hero__title { font-size: 1.2rem; line-height: 1.25; margin-bottom: 0.4rem; }
+  .hero__text { font-size: 0.78rem; line-height: 1.5; margin-bottom: 0.75rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .hero__actions { flex-wrap: nowrap; gap: 0.5rem; }
+  .hero__actions .btn { flex: 1 1 0; min-width: 0; padding-inline: 0.6rem; font-size: 0.75rem; white-space: nowrap; justify-content: center; }
+  .hero__nav { top: auto; bottom: 0.6rem; transform: none; width: 2.1rem; height: 2.1rem; }
+  .hero__nav--prev { left: 0.75rem; }
+  .hero__nav--next { right: 0.75rem; }
+  .hero__dots { bottom: 1.1rem; }
 
   /* FAQ lebih ringkas di layar kecil */
   .faq__q { gap: 0.7rem; padding: 0.75rem 0.85rem; font-size: 0.84rem; }
@@ -396,6 +405,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 /* Layar sangat kecil: tombol tidak berdesakan */
 @media (max-width: 360px) {
+  .hero__actions { flex-wrap: wrap; }
+  .hero__actions .btn { flex: 1 1 100%; }
   .product-card__actions .btn { font-size: 0.7rem; }
   .brand__logo { height: 2.8rem; }
 }
