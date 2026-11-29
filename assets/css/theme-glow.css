@@ -103,8 +103,6 @@ body::after {
   transform: scale(1.04);
   filter: drop-shadow(0 4px 10px rgba(224, 108, 148, 0.35));
 }
-@media (min-width: 901px) { :root { --header-height: 7.6rem; } }
-@media (max-width: 900px) { .brand__logo { height: 2.7rem; } }
 
 /* Footer berlatar pink: logo diberi alas putih agar tetap jelas terbaca */
 .site-footer .brand__logo {

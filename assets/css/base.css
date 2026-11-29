@@ -74,6 +74,10 @@ ul {
   font-size: 1.25rem;
   line-height: 1;
   display: inline-block;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  white-space: nowrap;
   font-variation-settings: "FILL" 0;
   user-select: none;
 }

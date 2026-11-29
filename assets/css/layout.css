@@ -154,9 +154,9 @@
 .footer__grid {
   display: grid;
   gap: var(--space-4);
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
-@media (min-width: 640px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 640px) { .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .footer__grid { grid-template-columns: 1.5fr 1fr 1.1fr 1.4fr; gap: var(--space-5); } }
 
 .footer__heading {
@@ -236,7 +236,6 @@
 
 /* ---------- Responsif ---------- */
 @media (max-width: 900px) {
-  :root { --header-height: 9rem; }
   .nav { display: none; }
   .navbar__inner { flex-wrap: wrap; }
   .navbar__search { order: 3; flex-basis: 100%; max-width: none !important; }
@@ -244,9 +243,17 @@
 }
 @media (max-width: 480px) {
   :root { --gutter: 1rem; }
+  .section__title { font-size: 1.3rem; }
+  .brand { font-size: 1.25rem; }
 }
 
 /* ---------- Halaman (view) ---------- */
 .view { display: none; }
 .view.is-active { display: block; }
 .section__desc { font-size: 0.8125rem; color: var(--color-on-surface-variant); margin-top: 0.25rem; max-width: 36rem; }
+/* ---------- Anti-overflow HP ---------- */
+@media (max-width: 767px) {
+  .navbar__inner { gap: 0.5rem; padding-block: 0.5rem; }
+  .section__title, .section__desc, .flash__title, .flash__desc { overflow-wrap: anywhere; }
+  .section__desc { font-size: 0.78rem; line-height: 1.5; }
+}

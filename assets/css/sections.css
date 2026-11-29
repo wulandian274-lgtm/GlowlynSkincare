@@ -115,8 +115,14 @@
 .quick-cat__label { font-size: 0.75rem; font-weight: 600; }
 
 /* ---------- Keunggulan brand ---------- */
-.benefits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-@media (min-width: 1024px) { .benefits { grid-template-columns: repeat(4, 1fr); } }
+.benefits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+@media (min-width: 1024px) { .benefits { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 480px) {
+  .benefits { gap: 0.6rem; }
+  .benefit { flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 0.7rem; }
+  .benefit__icon { width: 2.25rem; height: 2.25rem; }
+  .benefit > div { min-width: 0; }
+}
 .benefit {
   display: flex;
   align-items: center;
@@ -138,7 +144,7 @@
   color: var(--color-primary);
 }
 .benefit__title { font-size: 0.875rem; font-weight: 700; }
-.benefit__text { font-size: 0.75rem; color: var(--color-on-surface-variant); }
+.benefit__text { overflow-wrap: anywhere; font-size: 0.75rem; color: var(--color-on-surface-variant); }
 
 /* ---------- Marquee ---------- */
 .marquee {
@@ -200,7 +206,7 @@
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: rgba(255, 255, 255, 0.15);
 }
-.countdown__label { font-size: 0.75rem; font-weight: 600; color: #fff; margin-right: 0.25rem; }
+.countdown__label { font-size: 0.75rem; font-weight: 600; color: #fff; margin-right: 0.25rem; white-space: nowrap; flex-shrink: 0; }
 .countdown__box {
   min-width: 2.75rem;
   padding: 0.35rem 0.5rem;
@@ -211,10 +217,30 @@
 }
 .countdown__num { display: block; font-family: var(--font-heading); font-size: 0.9375rem; font-weight: 700; color: var(--color-primary); }
 .countdown__unit { font-size: 0.5625rem; font-weight: 700; text-transform: uppercase; color: var(--color-outline); }
-.countdown__sep { font-weight: 700; color: #fff; }
+.countdown__sep { font-weight: 700; color: #fff; flex-shrink: 0; }
 
-.flash .product-grid { grid-template-columns: repeat(2, 1fr); }
-@media (min-width: 1024px) { .flash .product-grid { grid-template-columns: repeat(4, 1fr); } }
+/* Flash sale — HP: banner ringkas, countdown satu baris */
+@media (max-width: 767px) {
+  .flash { padding: 0.9rem; border-radius: 1.25rem; }
+  .flash__head { display: block; margin-bottom: 0.8rem; }
+  .flash__tag { margin-bottom: 0.35rem; padding: 0.15rem 0.6rem; font-size: 0.65rem; }
+  .flash__title { font-size: 1.15rem; line-height: 1.25; }
+  .flash__desc { font-size: 0.75rem; line-height: 1.4; }
+  .countdown { flex-wrap: nowrap; justify-content: center; gap: 0.25rem; margin-top: 0.6rem; padding: 0.4rem 0.5rem; border-radius: 0.85rem; }
+  .countdown__label { width: auto; margin: 0 0.1rem 0 0; font-size: 0.62rem; }
+  .countdown__box { flex: 0 0 auto; min-width: 2.2rem; padding: 0.2rem 0.25rem; border-radius: 0.55rem; }
+  .countdown__num { font-size: 0.82rem; line-height: 1.2; }
+  .countdown__unit { font-size: 0.48rem; line-height: 1.1; }
+  .flash .product-grid { gap: 0.6rem; }
+}
+@media (max-width: 360px) {
+  .countdown { gap: 0.2rem; padding-inline: 0.35rem; }
+  .countdown__label { font-size: 0.55rem; }
+  .countdown__box { min-width: 2rem; padding-inline: 0.15rem; }
+}
+
+.flash .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1024px) { .flash .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* ---------- Banner promo ---------- */
 .promo-banners { display: grid; gap: 1.5rem; }
@@ -263,8 +289,8 @@
 .promo-banner--secondary .btn { color: var(--color-secondary); }
 
 /* ---------- Katalog ---------- */
-.catalog { display: grid; gap: 1.5rem; }
-@media (min-width: 900px) { .catalog { grid-template-columns: 15rem 1fr; align-items: start; } }
+.catalog { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+@media (min-width: 900px) { .catalog { grid-template-columns: 15rem minmax(0, 1fr); align-items: start; } }
 
 .filters {
   padding: 1.25rem;
@@ -278,7 +304,7 @@
 .filters__label { display: block; margin-bottom: 0.4rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-secondary); }
 .filters__option { display: flex; align-items: center; gap: 0.5rem; padding-block: 0.2rem; font-size: 0.8125rem; cursor: pointer; }
 .filters__option input { accent-color: var(--color-primary); }
-.filters__price { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.filters__price { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
 
 .catalog__toolbar {
   display: flex;
@@ -297,8 +323,8 @@
   text-align: center;
   color: var(--color-on-surface-variant);
 }
-.catalog .product-grid { grid-template-columns: repeat(2, 1fr); }
-@media (min-width: 1100px) { .catalog .product-grid { grid-template-columns: repeat(3, 1fr); } }
+.catalog .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1100px) { .catalog .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* ---------- Filosofi brand ---------- */
 .philosophy {
