@@ -27,7 +27,19 @@
     'reveal' // terakhir: setelah semua konten dibuat, pasang animasi muncul saat scroll
   ];
 
+  // Sinkronkan tinggi header asli ke --header-height agar banner tidak tertutup (font/ukuran layar berbeda).
+  function syncHeaderHeight() {
+    var h = document.querySelector('.site-header');
+    if (!h) return;
+    var set = function () { document.documentElement.style.setProperty('--header-height', h.offsetHeight + 'px'); };
+    set();
+    if (window.ResizeObserver) new ResizeObserver(set).observe(h);
+    window.addEventListener('resize', set);
+    window.addEventListener('load', set);
+  }
+
   function start() {
+    syncHeaderHeight();
     order.forEach(function (name) {
       var mod = G.modules[name];
       if (mod && typeof mod.init === 'function') mod.init();
